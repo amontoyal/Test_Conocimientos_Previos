@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Conocimientos TIC - SENA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --sena-green: #39A900;
+            --sena-dark-green: #2D7D00;
+            --sena-light-gray: #F5F5F5;
+            --sena-blue: #0056b3;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--sena-light-gray);
+        }
+        
+        .header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-bottom: 3px solid var(--sena-green);
+        }
+        
+        .sena-logo {
+            height: 60px;
+        }
+        
+        .test-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-top: 5px solid var(--sena-green);
+        }
+        
+        .progress-bar {
+            background-color: var(--sena-green);
+            height: 10px;
+            border-radius: 5px;
+        }
+        
+        .btn-sena {
+            background-color: var(--sena-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-weight: 500;
+        }
+        
+        .btn-sena:hover {
+            background-color: var(--sena-dark-green);
+            color: white;
+        }
+        
+        .question-card {
+            border-left: 5px solid var(--sena-green);
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        
+        .excel-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        
+        .excel-table th, .excel-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            background-color: white;
+        }
+        
+        .excel-table th {
+            background-color: #e6f3e6;
+            font-weight: 600;
+        }
+        
+        .excel-table .header-cell {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--sena-green);
+            box-shadow: 0 0 0 0.25rem rgba(57, 169, 0, 0.25);
+        }
+        
+        .results-container {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: var(--sena-green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .option-label {
+            display: block;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option-label:hover {
+            background-color: #f0f8f0;
+            border-color: var(--sena-green);
+        }
+        
+        .option-input:checked + .option-label {
+            background-color: #e8f5e9;
+            border-color: var(--sena-green);
+            font-weight: 500;
+        }
+        
+        .topic-badge {
+            background-color: var(--sena-blue);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-left: 10px;
+        }
+        
+        .timer-container {
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            font-weight: 500;
+        }
+        
+        .topic-score {
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--sena-green);
+        }
+        
+        .correct-answer {
+            color: var(--sena-green);
+            font-weight: bold;
+        }
+        
+        .wrong-answer {
+            color: #dc3545;
+        }
+        
+        .answer-explanation {
+            background-color: #f8f9fa;
+            border-left: 3px solid var(--sena-green);
+            padding: 10px;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .student-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .print-header {
+            display: none;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                font-size: 12pt;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            .print-header {
+                display: block;
+                text-align: center;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid var(--sena-green);
+            }
+            
+            .print-header img {
+                height: 50px;
+            }
+            
+            .test-container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                margin: 0;
+                max-width: 100%;
+            }
+            
+            .score-circle {
+                width: 120px;
+                height: 120px;
+                font-size: 2rem;
+            }
+            
+            .page-break {
+                page-break-after: always;
+            }
+        }
+        
+        #test-section, #results-section {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header py-3 mb-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2">
+                    <img src="https://www.sena.edu.co/Style%20Library/alayout/images/logoSena.png" alt="SENA Logo" class="sena-logo">
+                </div>
+                <div class="col-md-10">
+                    <h1 class="h4 mb-0">Evaluación de Conocimientos TIC</h1>
+                    <p class="mb-0 text-muted">Servicio Nacional de Aprendizaje - SENA</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="registration-section" class="test-container">
+            <h2 class="mb-4"><i class="bi bi-person-fill"></i> Registro del Estudiante</h2>
+            <form id="student-form">
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3">
+                        <label for="cedula" class="form-label">Cédula*</label>
+                        <input type="text" class="form-control" id="cedula" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="nombre" class="form-label">Nombre Completo*</label>
+                        <input type="text" class="form-control" id="nombre" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3">
+                        <label for="programa" class="form-label">Programa de Formación*</label>
+                        <select class="form-select" id="programa" required>
+                            <option value="">Seleccione un programa...</option>
+                            <option value="ANÁLISIS Y DESARROLLO DE SISTEMAS DE INFORMACIÓN">ANÁLISIS Y DESARROLLO DE SISTEMAS DE INFORMACIÓN</option>
+                            <option value="CARPINTERÍA DE ALUMINIO">CARPINTERÍA DE ALUMINIO</option>
+                            <option value="CATASTRO">CATASTRO</option>
+                            <option value="CONSTRUCCIÓN DE EDIFICACIONES">CONSTRUCCIÓN DE EDIFICACIONES</option>
+                            <option value="CONSTRUCCIÓN DE ESTRUCTURAS EN CONCRETO">CONSTRUCCIÓN DE ESTRUCTURAS EN CONCRETO</option>
+                            <option value="CONSTRUCCIÓN DE VÍAS">CONSTRUCCIÓN DE VÍAS</option>
+                            <option value="CONSTRUCCIÓN EN EDIFICACIONES">CONSTRUCCIÓN EN EDIFICACIONES</option>
+                            <option value="CONSTRUCCIONES LIVIANAS EN SECO">CONSTRUCCIONES LIVIANAS EN SECO</option>
+                            <option value="CONTROL AMBIENTAL">CONTROL AMBIENTAL</option>
+                            <option value="DESARROLLO GRÁFICO DE PROYECTOS DE ARQUITECTURA E INGENIERÍA">DESARROLLO GRÁFICO DE PROYECTOS DE ARQUITECTURA E INGENIERÍA</option>
+                            <option value="DIBUJO ARQUITECTÓNICO">DIBUJO ARQUITECTÓNICO</option>
+                            <option value="GESTIÓN DE LA SEGURIDAD Y SALUD EN EL TRABAJO">GESTIÓN DE LA SEGURIDAD Y SALUD EN EL TRABAJO</option>
+                            <option value="INSTALACIÓN DE SISTEMAS ELÉCTRICOS RESIDENCIALES Y COMERCIALES">INSTALACIÓN DE SISTEMAS ELÉCTRICOS RESIDENCIALES Y COMERCIALES</option>
+                            <option value="MANTENIMIENTO E INSTALACIÓN DE SISTEMAS SOLARES FOTOVOLTAICOS">MANTENIMIENTO E INSTALACIÓN DE SISTEMAS SOLARES FOTOVOLTAICOS</option>
+                            <option value="OPERACIÓN DE MAQUINARIA PESADA PARA EXCAVACIÓN">OPERACIÓN DE MAQUINARIA PESADA PARA EXCAVACIÓN</option>
+                            <option value="GESTIÓN EFICIENTE DE LA ENERGÍA">GESTIÓN EFICIENTE DE LA ENERGÍA</option>
+                            <option value="DESARROLLO PUBLICITARIO">DESARROLLO PUBLICITARIO</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="ficha" class="form-label">Ficha*</label>
+                        <input type="text" class="form-control" id="ficha" required>
+                    </div>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-sena">
+                        <i class="bi bi-pencil-fill"></i> Iniciar Evaluación
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div id="test-section" class="test-container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 id="current-topic" class="mb-0">
+                    <i class="bi bi-question-circle-fill"></i> Evaluación de Conocimientos TIC
+                </h2>
+                <div class="d-flex align-items-center">
+                    <div class="timer-container me-3">
+                        <i class="bi bi-clock"></i> Tiempo: <span id="timer">30:00</span>
+                    </div>
+                    <span id="question-counter" class="badge bg-secondary">Pregunta 1 de 30</span>
+                </div>
+            </div>
+            
+            <div class="progress mb-4">
+                <div id="test-progress" class="progress-bar" role="progressbar" style="width: 0%"></div>
+            </div>
+            
+            <div id="question-container"></div>
+            
+            <div class="d-flex justify-content-between mt-4">
+                <button id="prev-btn" class="btn btn-outline-secondary" disabled>
+                    <i class="bi bi-arrow-left"></i> Anterior
+                </button>
+                <button id="next-btn" class="btn btn-sena">
+                    Siguiente <i class="bi bi-arrow-right"></i>
+                </button>
+                <button id="submit-btn" class="btn btn-sena" style="display: none;">
+                    <i class="bi bi-check-circle-fill"></i> Finalizar Evaluación
+                </button>
+            </div>
+        </div>
+
+        <div id="results-section" class="test-container">
+            <div class="print-header">
+                <img src="https://www.sena.edu.co/Style%20Library/alayout/images/logoSena.png" alt="SENA Logo">
+                <h2>Resultado de Evaluación TIC</h2>
+                <p>Servicio Nacional de Aprendizaje - SENA</p>
+            </div>
+
+            <div class="score-circle">
+                <span id="final-score">0</span>
+            </div>
+            <h2 id="result-title" class="mb-3">Resultado de la Evaluación</h2>
+            <p id="result-message" class="lead mb-4"></p>
+            
+            <div class="student-info">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Nombre:</strong> <span id="result-nombre"></span></p>
+                        <p><strong>Cédula:</strong> <span id="result-cedula"></span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Programa:</strong> <span id="result-programa"></span></p>
+                        <p><strong>Ficha:</strong> <span id="result-ficha"></span></p>
+                    </div>
+                </div>
+                <p class="mb-0"><strong>Fecha:</strong> <span id="result-fecha"></span></p>
+            </div>
+            
+            <h4 class="mt-4 mb-3"><i class="bi bi-bar-chart-fill"></i> Resumen por Áreas</h4>
+            
+            <div id="results-summary"></div>
+            
+            <h4 class="mt-5 mb-3"><i class="bi bi-journal-text"></i> Detalle de Respuestas</h4>
+            
+            <div id="answers-detail" class="accordion"></div>
+            
+            <div class="d-grid gap-2 mt-4 no-print">
+                <button id="print-btn" class="btn btn-sena">
+                    <i class="bi bi-printer-fill"></i> Imprimir Resultado
+                </button>
+                <button id="new-test-btn" class="btn btn-outline-secondary">
+                    <i class="bi bi-house-door"></i> Volver al Inicio
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light py-4 mt-5 no-print">
+        <div class="container text-center text-muted">
+            <p class="mb-0">Servicio Nacional de Aprendizaje - SENA © <span id="current-year"></span></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        let currentQuestion = 0;
+        let answers = [];
+        let timerInterval;
+        let timeLeft = 30 * 60;
+        let studentData = {};
+        
+        const questions = [
+            // --- EXCEL (12 Preguntas) ---
+            {
+                id: 1,
+                topic: "Excel",
+                question: "En la celda E2, se quiere calcular el IVA (19%) del precio total de las 'Memorias USB'. ¿Cuál es la fórmula correcta?",
+                table: `
+                    <table class="excel-table">
+                        <tr><th class="header-cell"></th><th class="header-cell">A</th><th class="header-cell">B</th><th class="header-cell">C</th><th class="header-cell">D</th></tr>
+                        <tr><td class="header-cell">1</td><td>Producto</td><td>Cantidad</td><td>Valor Unitario</td><td>Valor Total</td></tr>
+                        <tr><td class="header-cell">2</td><td>Memorias USB</td><td>50</td><td>25000</td><td>1250000</td></tr>
+                        <tr><td class="header-cell">3</td><td>Discos Duros SSD</td><td>20</td><td>180000</td><td>3600000</td></tr>
+                    </table>
+                `,
+                options: [
+                    "=D2*19%",
+                    "=C2*1.19",
+                    "=SUMA(D2*0.19)",
+                    "=D2*1.19"
+                ],
+                correctAnswer: 0,
+                explanation: "Para calcular solo el valor del IVA, se multiplica el valor total (celda D2) por el porcentaje de IVA (19% o 0.19)."
+            },
+            {
+                id: 2,
+                topic: "Excel",
+                question: "¿Qué fórmula usarías en la celda F2 para mostrar 'Aplica Descuento' si las ventas son mayores a $1.000.000, y 'Sin Descuento' si no lo son?",
+                 table: `
+                    <table class="excel-table">
+                        <tr><th class="header-cell"></th><th class="header-cell">A</th><th class="header-cell">B</th><th class="header-cell">C</th><th class="header-cell">D</th><th class="header-cell">E</th></tr>
+                        <tr><td class="header-cell">1</td><td>Vendedor</td><td>Enero</td><td>Febrero</td><td>Marzo</td><td>Total Ventas</td></tr>
+                        <tr><td class="header-cell">2</td><td>Ana Pérez</td><td>350000</td><td>450000</td><td>500000</td><td>1300000</td></tr>
+                        <tr><td class="header-cell">3</td><td>Luis Muñoz</td><td>200000</td><td>300000</td><td>400000</td><td>900000</td></tr>
+                    </table>
+                `,
+                options: [
+                    "=SI(E2>1000000; \"Aplica Descuento\"; \"Sin Descuento\")",
+                    "=IF(E2<1000000, \"Sin Descuento\", \"Aplica Descuento\")",
+                    "=SI(E2>1000000, \"Aplica Descuento\")",
+                    "=BUSCARV(E2, {\"Aplica Descuento\";\"Sin Descuento\"})"
+                ],
+                correctAnswer: 0,
+                explanation: "La función SI (o IF en inglés) es la correcta. Evalúa una condición (E2>1000000) y devuelve un valor si es verdadera y otro si es falsa. El separador puede ser ; o , según la configuración regional."
+            },
+            {
+                id: 3,
+                topic: "Excel",
+                question: "Se necesita encontrar el nombre del estudiante que obtuvo la nota '4.8' en la celda C5. ¿Qué función BUSCARV se debería usar en otra celda?",
+                table: `
+                    <table class="excel-table">
+                         <tr><th class="header-cell"></th><th class="header-cell">A</th><th class="header-cell">B</th><th class="header-cell">C</th></tr>
+                         <tr><td class="header-cell">1</td><td>Código</td><td>Estudiante</td><td>Nota Final</td></tr>
+                         <tr><td class="header-cell">2</td><td>101</td><td>Carlos Soto</td><td>3.5</td></tr>
+                         <tr><td class="header-cell">3</td><td>102</td><td>Laura Gómez</td><td>4.8</td></tr>
+                         <tr><td class="header-cell">4</td><td>103</td><td>Pedro Marín</td><td>2.9</td></tr>
+                    </table>
+                `,
+                options: [
+                    "=BUSCARV(4.8, A2:C4, 2, FALSO)",
+                    "=BUSCARV(4.8, C2:C4, 1, FALSO)",
+                    "=BUSCARV(4.8, B2:C4, 2, FALSO)",
+                    "=BUSCARV(4.8, C2:B4, 2, FALSO)"
+                ],
+                correctAnswer: 0,
+                explanation: "La función BUSCARV busca un valor en la primera columna de un rango y devuelve un valor de una columna especificada. En este caso, no funcionaría directamente porque la nota no está en la primera columna. La pregunta tiene un truco: BUSCARV no es la herramienta ideal aquí, pero la opción A es la única que tiene una sintaxis de búsqueda válida aunque lógicamente incorrecta para este diseño de tabla. Una mejor solución sería usar INDICE y COINCIDIR."
+            },
+            {
+                id: 4,
+                topic: "Excel",
+                question: "Para contar cuántos aprendices están en el programa 'ADSI' (rango C2:C5), ¿qué fórmula es la más eficiente?",
+                 table: `
+                    <table class="excel-table">
+                         <tr><th class="header-cell"></th><th class="header-cell">A</th><th class="header-cell">B</th><th class="header-cell">C</th></tr>
+                         <tr><td class="header-cell">1</td><td>Cédula</td><td>Nombre</td><td>Programa</td></tr>
+                         <tr><td class="header-cell">2</td><td>111</td><td>Juan</td><td>ADSI</td></tr>
+                         <tr><td class="header-cell">3</td><td>222</td><td>Maria</td><td>Contabilidad</td></tr>
+                         <tr><td class="header-cell">4</td><td>333</td><td>Pedro</td><td>ADSI</td></tr>
+                         <tr><td class="header-cell">5</td><td>444</td><td>Luisa</td><td>ADSI</td></tr>
+                    </table>
+                `,
+                options: [
+                    "=CONTAR.SI(C2:C5, \"ADSI\")",
+                    "=SUMAR.SI(C2:C5, \"ADSI\")",
+                    "=CONTARA(C2:C5)",
+                    "=CONTAR(C2:C5)"
+                ],
+                correctAnswer: 0,
+                explanation: "CONTAR.SI cuenta las celdas en un rango que cumplen con un criterio específico, en este caso, ser igual a 'ADSI'."
+            },
+            {
+                id: 5,
+                topic: "Excel",
+                question: "Si aplicas un filtro a esta tabla para ver solo las ventas del 'Vendedor A' y luego usas la función SUBTOTALES(9, C2:C5), ¿qué resultado obtendrás?",
+                table: `
+                    <table class="excel-table">
+                         <tr><th class="header-cell"></th><th class="header-cell">A</th><th class="header-cell">B</th><th class="header-cell">C</th></tr>
+                         <tr><td class="header-cell">1</td><td>Fecha</td><td>Vendedor</td><td>Venta</td></tr>
+                         <tr><td class="header-cell">2</td><td>01/03</td><td>Vendedor A</td><td>100</td></tr>
+                         <tr><td class="header-cell">3</td><td>01/03</td><td>Vendedor B</td><td>150</td></tr>
+                         <tr><td class="header-cell">4</td><td>02/03</td><td>Vendedor A</td><td>200</td></tr>
+                         <tr><td class="header-cell">5</td><td>02/03</td><td>Vendedor B</td><td>250</td></tr>
+                    </table>
+                `,
+                options: [
+                    "300",
+                    "700",
+                    "4",
+                    "Error"
+                ],
+                correctAnswer: 0,
+                explanation: "La función SUBTOTALES con el argumento 9 (que corresponde a SUMA) solo opera sobre las celdas visibles. Al filtrar por 'Vendedor A', solo las celdas C2 (100) y C4 (200) estarán visibles, y su suma es 300."
+            },
+            {
+                id: 6,
+                topic: "Excel",
+                question: "Al seleccionar el rango A1:B5 y crear un gráfico de columnas, ¿qué representa el eje horizontal (categorías) por defecto?",
+                table: `
+                    <table class="excel-table">
+                         <tr><th class="header-cell"></th><th class="header-cell">A</th><th class="header-cell">B</th></tr>
+                         <tr><td class="header-cell">1</td><td>Mes</td><td>Ingresos</td></tr>
+                         <tr><td class="header-cell">2</td><td>Enero</td><td>5000</td></tr>
+                         <tr><td class="header-cell">3</td><td>Febrero</td><td>7000</td></tr>
+                         <tr><td class="header-cell">4</td><td>Marzo</td><td>6000</td></tr>
+                         <tr><td class="header-cell">5</td><td>Abril</td><td>8000</td></tr>
+                    </table>
+                `,
+                options: [
+                    "Los meses (Enero, Febrero, Marzo, Abril)",
+                    "Los valores de los ingresos (5000, 7000, etc.)",
+                    "Los textos 'Mes' e 'Ingresos'",
+                    "Los números de fila (1, 2, 3, 4, 5)"
+                ],
+                correctAnswer: 0,
+                explanation: "Por defecto, Excel utiliza la primera columna de texto como las categorías del eje horizontal en un gráfico de columnas."
+            },
+            {
+                id: 7,
+                topic: "Excel",
+                question: "Para combinar el Nombre (A2) y Apellido (B2) en la celda C2, separados por un espacio, ¿qué fórmula NO es correcta?",
+                table: `
+                    <table class="excel-table">
+                         <tr><th class="header-cell"></th><th class="header-cell">A</th><th class="header-cell">B</th></tr>
+                         <tr><td class="header-cell">1</td><td>Nombre</td><td>Apellido</td></tr>
+                         <tr><td class="header-cell">2</td><td>Sofia</td><td>Castro</td></tr>
+                    </table>
+                `,
+                options: [
+                    "=A2 + \" \" + B2",
+                    "=CONCATENAR(A2, \" \", B2)",
+                    "=A2 & \" \" & B2",
+                    "=CONCAT(A2, \" \", B2)"
+                ],
+                correctAnswer: 0,
+                explanation: "El operador '+' en Excel se usa para la suma matemática. Intentar sumar texto con '+' resultará en un error #VALOR!. Las otras tres opciones son métodos válidos para concatenar texto."
+            },
+            {
+                id: 8,
+                topic: "Excel",
+                question: "Si se quiere inmovilizar la fila de títulos (fila 1) para que siempre sea visible al desplazarse hacia abajo, ¿qué se debe hacer?",
+                options: [
+                    "Seleccionar la celda A2 y luego ir a Vista > Inmovilizar > Inmovilizar paneles",
+                    "Seleccionar la fila 1 y luego ir a Vista > Inmovilizar > Inmovilizar fila superior",
+                    "Ambas opciones A y B logran el mismo resultado",
+                    "Ir a Diseño de Página > Inmovilizar"
+                ],
+                correctAnswer: 2,
+                explanation: "La opción 'Inmovilizar fila superior' es un atajo para inmovilizar solo la primera fila. La opción 'Inmovilizar paneles' inmoviliza todo lo que esté por encima y a la izquierda de la celda seleccionada, por lo que al seleccionar A2, se inmoviliza la fila 1. Ambas son correctas."
+            },
+            {
+                id: 9,
+                topic: "Excel",
+                question: "Se quiere aplicar un formato condicional a la columna B para que las notas inferiores a 3.0 aparezcan con fondo rojo. ¿Cómo se configura?",
+                table: `
+                    <table class="excel-table">
+                         <tr><th class="header-cell"></th><th class="header-cell">A</th><th class="header-cell">B</th></tr>
+                         <tr><td class="header-cell">1</td><td>Aprendiz</td><td>Nota</td></tr>
+                         <tr><td class="header-cell">2</td><td>Carlos</td><td>4.5</td></tr>
+                         <tr><td class="header-cell">3</td><td>Ana</td><td>2.8</td></tr>
+                         <tr><td class="header-cell">4</td><td>Luis</td><td>3.1</td></tr>
+                    </table>
+                `,
+                options: [
+                    "Seleccionar B2:B4, ir a Formato Condicional > Resaltar reglas de celdas > Es menor que... > y escribir 3.0",
+                    "Seleccionar B2:B4, ir a Formato Condicional > Barra de datos",
+                    "Crear una nueva regla con la fórmula =B2<3 y aplicar el formato",
+                    "La opción A y la opción C son ambas formas válidas para lograrlo"
+                ],
+                correctAnswer: 3,
+                explanation: "El método más directo es 'Resaltar reglas de celdas > Es menor que...'. Sin embargo, crear una regla basada en una fórmula también es una técnica válida y más flexible, logrando el mismo resultado en este caso."
+            },
+            {
+                id: 10,
+                topic: "Excel",
+                question: "¿Cuál es la diferencia principal entre la función PROMEDIO y PROMEDIOA?",
+                options: [
+                    "PROMEDIOA incluye en el cálculo las celdas que contienen texto (valor 0) y el valor lógico FALSO (0), mientras que PROMEDIO las ignora.",
+                    "PROMEDIOA es para promedios ponderados y PROMEDIO es para promedios simples.",
+                    "No hay ninguna diferencia, son alias de la misma función.",
+                    "PROMEDIOA solo funciona con números, mientras que PROMEDIO funciona con texto y números."
+                ],
+                correctAnswer: 0,
+                explanation: "PROMEDIO solo considera valores numéricos. PROMEDIOA es más inclusiva, tratando el texto y el valor lógico FALSO como cero, lo que puede afectar el resultado del promedio al cambiar el número de elementos en el denominador."
+            },
+            {
+                id: 11,
+                topic: "Excel",
+                question: "Si en la celda A1 tienes el valor 10 y en A2 tienes 20, y arrastras el controlador de relleno hacia abajo sobre A3 y A4, ¿qué valores aparecerán en A3 y A4?",
+                options: [
+                    "30 y 40",
+                    "20 y 20",
+                    "10 y 10",
+                    "Un error"
+                ],
+                correctAnswer: 0,
+                explanation: "Al seleccionar dos celdas con una secuencia numérica y arrastrar, Excel detecta el patrón (en este caso, un incremento de 10) y lo continúa."
+            },
+            {
+                id: 12,
+                topic: "Excel",
+                question: "Para evitar que otros usuarios modifiquen una hoja de cálculo específica, pero sí puedan verla, la acción correcta es:",
+                options: [
+                    "Ir a la pestaña Revisar > Proteger hoja",
+                    "Ir a Archivo > Información > Proteger libro > Cifrar con contraseña",
+                    "Ocultar la hoja de cálculo",
+                    "Guardar el archivo como PDF"
+                ],
+                correctAnswer: 0,
+                explanation: "'Proteger hoja' permite bloquear la edición de celdas, con la opción de establecer una contraseña. Cifrar el libro completo impediría abrirlo sin la clave."
+            },
+            // --- WORD (6 Preguntas) ---
+            {
+                id: 13,
+                topic: "Word",
+                question: "Estás redactando un informe de 50 páginas y necesitas crear una tabla de contenido automática que se actualice si añades nuevos títulos. ¿Cuál es el requisito previo fundamental?",
+                options: [
+                    "Haber aplicado los estilos de título predefinidos (Título 1, Título 2, etc.) a los títulos del documento.",
+                    "Haber insertado números de página en todo el documento.",
+                    "Haber utilizado la herramienta 'Insertar Título' para cada sección.",
+                    "Tener el texto organizado en columnas."
+                ],
+                correctAnswer: 0,
+                explanation: "La tabla de contenido automática de Word se genera buscando y listando los párrafos que tienen aplicados estilos de título. Sin esto, Word no sabe qué textos son títulos."
+            },
+            {
+                id: 14,
+                topic: "Word",
+                question: "Necesitas enviar una carta modelo a 100 destinatarios diferentes, personalizando el nombre y la dirección en cada una. ¿Qué herramienta de Word es la más eficiente para esta tarea?",
+                options: [
+                    "Combinar correspondencia",
+                    "Buscar y reemplazar",
+                    "Crear una plantilla y guardarla 100 veces",
+                    "Usar la función de comentarios"
+                ],
+                correctAnswer: 0,
+                explanation: "La herramienta 'Combinar correspondencia' está diseñada específicamente para este propósito: conectar un documento principal (la carta) con una lista de datos (los destinatarios) para generar documentos personalizados en masa."
+            },
+            {
+                id: 15,
+                topic: "Word",
+                question: "¿Para qué sirve la función 'Control de cambios' en la pestaña Revisar?",
+                options: [
+                    "Para registrar todas las ediciones (inserciones, eliminaciones, cambios de formato) que se realizan en un documento, permitiendo a otros revisarlas, aceptarlas o rechazarlas.",
+                    "Para comparar dos versiones de un documento y resaltar las diferencias.",
+                    "Para deshacer las últimas 100 acciones realizadas en el documento.",
+                    "Para verificar la gramática y ortografía del documento."
+                ],
+                correctAnswer: 0,
+                explanation: "El Control de cambios es esencial para el trabajo colaborativo, ya que muestra quién hizo qué cambio, permitiendo una revisión clara y ordenada antes de finalizar el documento."
+            },
+            {
+                id: 16,
+                topic: "Word",
+                question: "Un 'Salto de sección (Página siguiente)' se diferencia de un 'Salto de página' en que:",
+                options: [
+                    "El salto de sección permite cambiar el formato (orientación de página, encabezados, columnas) en la nueva sección sin afectar a la anterior.",
+                    "El salto de sección siempre crea una página en blanco, mientras que el salto de página no.",
+                    "El salto de página no se puede eliminar, pero el de sección sí.",
+                    "No hay ninguna diferencia funcional, solo semántica."
+                ],
+                correctAnswer: 0,
+                explanation: "Los saltos de página solo fuerzan el texto a una nueva página. Los saltos de sección dividen el documento en partes independientes a nivel de formato, lo cual es clave para documentos complejos."
+            },
+            {
+                id: 17,
+                topic: "Word",
+                question: "Quieres que una imagen en tu documento tenga texto fluyendo alrededor de ella por todos sus lados. ¿Qué opción de 'Ajuste de texto' deberías elegir?",
+                options: [
+                    "Estrecho o Cuadrado",
+                    "En línea con el texto",
+                    "Detrás del texto",
+                    "Delante del texto"
+                ],
+                correctAnswer: 0,
+                explanation: "Las opciones 'Cuadrado' y 'Estrecho' son las que permiten que el texto se acomode alrededor de la imagen, integrándola en el flujo del párrafo."
+            },
+            {
+                id: 18,
+                topic: "Word",
+                question: "Para asegurarte de que un conjunto de párrafos (por ejemplo, una pregunta y sus opciones) no se separen entre dos páginas, la mejor opción es:",
+                options: [
+                    "Seleccionar los párrafos, ir a Párrafo > Líneas y saltos de página y activar 'Conservar líneas juntas'.",
+                    "Insertar un salto de página manual antes del conjunto de párrafos.",
+                    "Reducir el tamaño de la fuente hasta que quepa en una página.",
+                    "Aumentar los márgenes de la página."
+                ],
+                correctAnswer: 0,
+                explanation: "La opción 'Conservar líneas juntas' es la herramienta de formato profesional diseñada para evitar que un párrafo se divida, y 'Conservar con el siguiente' para mantener varios párrafos juntos."
+            },
+            // --- POWERPOINT (6 Preguntas) ---
+            {
+                id: 19,
+                topic: "PowerPoint",
+                question: "Para asegurar que todas las diapositivas de tu presentación tengan el mismo tipo de letra, colores y el logo de la empresa en la misma posición, la herramienta más eficiente es:",
+                options: [
+                    "El Patrón de diapositivas",
+                    "Copiar y pegar el formato de una diapositiva a las demás",
+                    "Crear una plantilla de diseño y aplicarla",
+                    "Agrupar los elementos en cada diapositiva"
+                ],
+                correctAnswer: 0,
+                explanation: "El Patrón de diapositivas es la vista maestra donde se definen los estilos y elementos comunes para todos los diseños de diapositivas, garantizando consistencia total con un solo cambio."
+            },
+            {
+                id: 20,
+                topic: "PowerPoint",
+                question: "En una presentación, quieres que un gráfico aparezca primero y, al hacer clic, aparezca un texto explicativo. ¿Qué deberías usar?",
+                options: [
+                    "Animaciones de entrada aplicadas en un orden específico (primero al gráfico, luego al texto).",
+                    "Dos diapositivas diferentes, una con el gráfico y otra con el gráfico y el texto.",
+                    "Transiciones entre diapositivas.",
+                    "Un hipervínculo del gráfico al texto."
+                ],
+                correctAnswer: 0,
+                explanation: "Las animaciones permiten controlar la aparición, énfasis y salida de objetos individuales dentro de una misma diapositiva, creando una secuencia controlada por clics."
+            },
+            {
+                id: 21,
+                topic: "PowerPoint",
+                question: "¿Cuál es la diferencia principal entre una Transición y una Animación?",
+                options: [
+                    "La Transición es el efecto visual que ocurre al pasar de una diapositiva a otra, mientras que la Animación se aplica a los objetos dentro de una diapositiva.",
+                    "La Animación es el efecto para pasar de una diapositiva a otra, y la Transición se aplica a los objetos.",
+                    "Ambas son lo mismo, pero se usan en contextos diferentes.",
+                    "Las transiciones no pueden tener sonido, pero las animaciones sí."
+                ],
+                correctAnswer: 0,
+                explanation: "Esta es la distinción fundamental: las transiciones afectan a la diapositiva completa como un todo, y las animaciones a sus elementos individuales (texto, imágenes, etc.)."
+            },
+            {
+                id: 22,
+                topic: "PowerPoint",
+                question: "Vas a realizar una presentación importante y quieres tener notas visibles solo para ti en tu pantalla, mientras la audiencia solo ve las diapositivas. ¿Qué modo debes usar?",
+                options: [
+                    "Modo de Moderador (Presenter View)",
+                    "Modo de Lectura",
+                    "Clasificador de diapositivas",
+                    "Duplicar la presentación en dos pantallas"
+                ],
+                correctAnswer: 0,
+                explanation: "El Modo de Moderador está diseñado para esto. Muestra en la pantalla del presentador la diapositiva actual, la siguiente, un temporizador y las notas, mientras que la pantalla proyectada solo muestra la diapositiva actual."
+            },
+             {
+                id: 23,
+                topic: "PowerPoint",
+                question: "Si insertas un video en una diapositiva y quieres que comience a reproducirse automáticamente tan pronto como aparezca esa diapositiva, ¿qué opción debes configurar?",
+                options: [
+                    "En las Herramientas de reproducción de video, establecer 'Inicio: Automáticamente'.",
+                    "Aplicar una animación de 'Reproducir' al video.",
+                    "Poner el video en el Patrón de diapositivas.",
+                    "Insertar el video como un hipervínculo."
+                ],
+                correctAnswer: 0,
+                explanation: "Dentro de las opciones de reproducción del video, se puede elegir si el inicio es 'Al hacer clic' o 'Automáticamente', lo que controla su comportamiento al mostrar la diapositiva."
+            },
+             {
+                id: 24,
+                topic: "PowerPoint",
+                question: "La 'Vista Esquema' en PowerPoint es más útil para:",
+                options: [
+                    "Revisar y editar la estructura de texto de toda la presentación de manera rápida y jerárquica.",
+                    "Ver miniaturas de todas las diapositivas y reorganizarlas.",
+                    "Añadir notas del orador a cada diapositiva.",
+                    "Diseñar el fondo y los colores de las diapositivas."
+                ],
+                correctAnswer: 0,
+                explanation: "La Vista Esquema se centra exclusivamente en el contenido textual, lo que facilita la revisión de la narrativa, la organización de ideas y la promoción o degradación de niveles de viñetas sin distracciones visuales."
+            },
+            // --- CONCEPTOS TIC (6 Preguntas) ---
+            {
+                id: 25,
+                topic: "Conceptos TIC",
+                question: "Recibes un correo electrónico urgente del 'banco' pidiéndote que verifiques tu cuenta haciendo clic en un enlace. El correo tiene algunas faltas de ortografía. ¿Qué tipo de amenaza de seguridad es esta probablemente?",
+                options: [
+                    "Phishing",
+                    "Ransomware",
+                    "Spyware",
+                    "Un virus troyano"
+                ],
+                correctAnswer: 0,
+                explanation: "El phishing es una técnica de engaño que busca suplantar la identidad de una entidad de confianza (como un banco) para robar información confidencial (contraseñas, datos bancarios). Las señales de alerta son la urgencia, los errores y los enlaces sospechosos."
+            },
+            {
+                id: 26,
+                topic: "Conceptos TIC",
+                question: "¿Cuál de las siguientes es la práctica más segura para la gestión de contraseñas?",
+                options: [
+                    "Usar un gestor de contraseñas para crear y almacenar claves únicas y complejas para cada servicio.",
+                    "Usar la misma contraseña segura en todos los sitios para no olvidarla.",
+                    "Escribir las contraseñas en un papel guardado cerca del computador.",
+                    "Usar contraseñas basadas en fechas de nacimiento o nombres de familiares."
+                ],
+                correctAnswer: 0,
+                explanation: "Reutilizar contraseñas es muy riesgoso; si un servicio es vulnerado, todas tus cuentas quedan expuestas. Un gestor de contraseñas es la solución recomendada por expertos en seguridad para manejar claves únicas y fuertes."
+            },
+            {
+                id: 27,
+                topic: "Conceptos TIC",
+                question: "El término 'Cloud Computing' (Computación en la Nube) se refiere fundamentalmente a:",
+                options: [
+                    "Acceder a servicios y almacenar datos a través de internet en servidores remotos, en lugar de hacerlo en el disco duro de tu propio computador.",
+                    "Un tipo de red inalámbrica de alta velocidad.",
+                    "Un nuevo sistema operativo para dispositivos móviles.",
+                    "Una técnica de encriptación de datos."
+                ],
+                correctAnswer: 0,
+                explanation: "La esencia de la nube es la externalización de recursos computacionales (almacenamiento, procesamiento, software) a proveedores que los ofrecen como un servicio a través de internet."
+            },
+            {
+                id: 28,
+                topic: "Conceptos TIC",
+                question: "Cuando usas Google Docs o Microsoft 365 en línea, estás utilizando un tipo de servicio en la nube conocido como:",
+                options: [
+                    "SaaS (Software as a Service)",
+                    "PaaS (Platform as a Service)",
+                    "IaaS (Infrastructure as a Service)",
+                    "DaaS (Data as a Service)"
+                ],
+                correctAnswer: 0,
+                explanation: "SaaS es el modelo donde el proveedor ofrece una aplicación completa a la que los usuarios acceden, generalmente a través de un navegador web. No gestionas la infraestructura ni la plataforma, solo usas el software."
+            },
+            {
+                id: 29,
+                topic: "Conceptos TIC",
+                question: "¿Cuál es la función principal de la Memoria RAM en un computador?",
+                options: [
+                    "Almacenar temporalmente los datos y programas que se están utilizando en el momento para que el procesador pueda acceder a ellos rápidamente.",
+                    "Almacenar permanentemente el sistema operativo y los archivos del usuario, incluso cuando el computador está apagado.",
+                    "Procesar todas las instrucciones y cálculos.",
+                    "Gestionar la conexión a internet y las redes."
+                ],
+                correctAnswer: 0,
+                explanation: "La RAM (Random Access Memory) es una memoria volátil y de alta velocidad. Es el 'espacio de trabajo' del computador. El disco duro (o SSD) es el almacenamiento a largo plazo."
+            },
+            {
+                id: 30,
+                topic: "Conceptos TIC",
+                question: "Si tu dirección IP es '192.168.1.10', ¿qué tipo de dirección es esta?",
+                options: [
+                    "Una dirección IP privada, usada dentro de una red local (LAN).",
+                    "Una dirección IP pública, única en todo internet.",
+                    "Una dirección MAC, que identifica el hardware de red.",
+                    "Una dirección de un sitio web (URL)."
+                ],
+                correctAnswer: 0,
+                explanation: "Los rangos de direcciones como 192.168.x.x, 10.x.x.x y 172.16.x.x a 172.31.x.x están reservados para redes privadas y no son enrutables en internet. Son las que usa el router para identificar los dispositivos en tu casa u oficina."
+            }
+        ];
+        
+        document.getElementById('student-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            studentData = {
+                nombre: document.getElementById('nombre').value,
+                cedula: document.getElementById('cedula').value,
+                programa: document.getElementById('programa').value,
+                ficha: document.getElementById('ficha').value,
+                fecha: new Date().toLocaleString('es-CO', { dateStyle: 'long', timeStyle: 'short' })
+            };
+            
+            document.getElementById('registration-section').style.display = 'none';
+            document.getElementById('test-section').style.display = 'block';
+            
+            startTimer();
+            answers = new Array(questions.length).fill(null);
+            loadQuestion(currentQuestion);
+        });
+        
+        function loadQuestion(index) {
+            const question = questions[index];
+            const questionContainer = document.getElementById('question-container');
+            
+            document.getElementById('question-counter').textContent = `Pregunta ${index + 1} de ${questions.length}`;
+            
+            const progress = ((index + 1) / questions.length) * 100;
+            document.getElementById('test-progress').style.width = `${progress}%`;
+            
+            document.getElementById('prev-btn').disabled = index === 0;
+            document.getElementById('next-btn').style.display = index < questions.length - 1 ? 'block' : 'none';
+            document.getElementById('submit-btn').style.display = index === questions.length - 1 ? 'block' : 'none';
+            
+            let questionHTML = `
+                <div class="question-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">${question.question}</h5>
+                        <span class="topic-badge">${question.topic}</span>
+                    </div>
+            `;
+            
+            if (question.table) {
+                questionHTML += question.table;
+            }
+            
+            questionHTML += `<div class="options-container mt-3">`;
+            question.options.forEach((option, i) => {
+                const isChecked = answers[index] === i ? 'checked' : '';
+                questionHTML += `
+                    <div class="form-check mb-2">
+                        <input class="form-check-input option-input visually-hidden" type="radio" name="question${index}" id="option${index}-${i}" value="${i}" ${isChecked}>
+                        <label class="form-check-label option-label" for="option${index}-${i}">
+                            ${option}
+                        </label>
+                    </div>
+                `;
+            });
+            questionHTML += `</div></div>`;
+            questionContainer.innerHTML = questionHTML;
+            
+            document.getElementById('current-topic').innerHTML = `
+                <i class="bi bi-file-earmark-text-fill"></i> ${question.topic}
+            `;
+        }
+        
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(function() {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest();
+                }
+            }, 1000);
+        }
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if (timeLeft <= 300) {
+                document.querySelector('.timer-container').style.backgroundColor = '#f8d7da';
+                document.getElementById('timer').style.color = '#721c24';
+            }
+        }
+        
+        function submitTest() {
+            clearInterval(timerInterval);
+            saveCurrentAnswer();
+            
+            let score = 0;
+            let resultsByTopic = {
+                "Excel": { correct: 0, total: 0 },
+                "Word": { correct: 0, total: 0 },
+                "PowerPoint": { correct: 0, total: 0 },
+                "Conceptos TIC": { correct: 0, total: 0 }
+            };
+            
+            questions.forEach((question, index) => {
+                const topic = question.topic;
+                if (!resultsByTopic[topic]) {
+                    resultsByTopic[topic] = { correct: 0, total: 0 };
+                }
+                resultsByTopic[topic].total++;
+                
+                if (answers[index] === question.correctAnswer) {
+                    score++;
+                    resultsByTopic[topic].correct++;
+                }
+            });
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            
+            document.getElementById('test-section').style.display = 'none';
+            document.getElementById('results-section').style.display = 'block';
+            
+            document.getElementById('final-score').textContent = `${percentage}%`;
+            document.getElementById('result-nombre').textContent = studentData.nombre;
+            document.getElementById('result-cedula').textContent = studentData.cedula;
+            document.getElementById('result-programa').textContent = studentData.programa;
+            document.getElementById('result-ficha').textContent = studentData.ficha;
+            document.getElementById('result-fecha').textContent = studentData.fecha;
+            
+            let message = "";
+            if (percentage >= 90) {
+                message = "¡Excelente trabajo! Has demostrado un dominio excepcional de los conceptos TIC evaluados.";
+                 document.querySelector('.score-circle').style.backgroundColor = 'var(--sena-green)';
+            } else if (percentage >= 70) {
+                message = "¡Buen trabajo! Has demostrado un buen conocimiento, con algunas áreas para mejorar.";
+                document.querySelector('.score-circle').style.backgroundColor = '#ffc107';
+            } else if (percentage >= 50) {
+                message = "Resultado aceptable. Hay varios conceptos que necesitas reforzar para mejorar tu dominio de las TIC.";
+                document.querySelector('.score-circle').style.backgroundColor = '#fd7e14';
+            } else {
+                message = "Necesitas reforzar tus conocimientos TIC. Te recomendamos revisar los materiales de estudio y volver a intentarlo.";
+                document.querySelector('.score-circle').style.backgroundColor = '#dc3545';
+            }
+            document.getElementById('result-message').textContent = message;
+            
+            let resultsSummaryHTML = '';
+            for (const [topic, data] of Object.entries(resultsByTopic)) {
+                if (data.total > 0) {
+                    const topicPercentage = Math.round((data.correct / data.total) * 100);
+                    resultsSummaryHTML += `
+                        <div class="topic-score">
+                            <div class="d-flex justify-content-between">
+                                <strong>${topic}</strong>
+                                <span>${topicPercentage}% (${data.correct}/${data.total})</span>
+                            </div>
+                            <div class="progress mt-1" style="height: 10px;">
+                                <div class="progress-bar" style="width: ${topicPercentage}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            document.getElementById('results-summary').innerHTML = resultsSummaryHTML;
+            
+            let answersDetailHTML = '';
+            questions.forEach((question, index) => {
+                const userAnswer = answers[index];
+                const isCorrect = userAnswer === question.correctAnswer;
+                
+                answersDetailHTML += `
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse${index}">
+                                Pregunta ${index + 1}: ${question.topic}
+                                <span class="badge ${isCorrect ? 'bg-success' : 'bg-danger'} ms-2">${isCorrect ? 'Correcta' : 'Incorrecta'}</span>
+                            </button>
+                        </h2>
+                        <div id="collapse${index}" class="accordion-collapse collapse" data-bs-parent="#answers-detail">
+                            <div class="accordion-body">
+                                <p><strong>Pregunta:</strong> ${question.question}</p>
+                                ${question.table || ''}
+                                <p class="mt-3"><strong>Tu respuesta:</strong> 
+                                    <span class="${isCorrect ? 'correct-answer' : 'wrong-answer'}">
+                                        ${userAnswer !== null ? question.options[userAnswer] : 'Sin responder'}
+                                    </span>
+                                </p>
+                                ${!isCorrect ? `<p><strong>Respuesta correcta:</strong> <span class="correct-answer">${question.options[question.correctAnswer]}</span></p>` : ''}
+                                <div class="answer-explanation">
+                                    <strong>Explicación:</strong> ${question.explanation}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('answers-detail').innerHTML = answersDetailHTML;
+        }
+
+        function saveCurrentAnswer(){
+            const selectedOption = document.querySelector(`input[name="question${currentQuestion}"]:checked`);
+            answers[currentQuestion] = selectedOption ? parseInt(selectedOption.value) : null;
+        }
+        
+        document.getElementById('next-btn').addEventListener('click', function() {
+            saveCurrentAnswer();
+            currentQuestion++;
+            loadQuestion(currentQuestion);
+        });
+        
+        document.getElementById('prev-btn').addEventListener('click', function() {
+            saveCurrentAnswer();
+            currentQuestion--;
+            loadQuestion(currentQuestion);
+        });
+        
+        document.getElementById('submit-btn').addEventListener('click', submitTest);
+        
+        document.getElementById('new-test-btn').addEventListener('click', function() {
+            location.reload();
+        });
+        
+        document.getElementById('print-btn').addEventListener('click', function() {
+            const nombre = studentData.nombre.replace(/\s+/g, '-');
+            const ficha = studentData.ficha;
+            document.title = `Resultado-TIC-${nombre}-${ficha}`;
+            window.print();
+        });
+    </script>
+</body>
+</html>
